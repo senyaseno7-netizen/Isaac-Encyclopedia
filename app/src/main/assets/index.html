@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Isaac Completion Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- БОКОВОЕ МЕНЮ -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<nav class="sidebar" id="sidebar">
+    <div style="padding: 0 20px 15px; font-weight: 900; font-size: 20px;">МЕНЮ</div>
+    <ul class="side-nav">
+        <li><button data-target="marks" class="active">Completion Marks</button></li>
+        <li>
+            <button data-target="unlocks">Items & Consumables</button>
+            <ul class="sub-menu">
+                <li data-filter="all">Все</li>
+                <li data-filter="Item">Collectibles</li>
+                <li data-filter="Trinket">Trinkets</li>
+                <li data-filter="Card">Cards</li>
+                <li data-filter="Rune">Runes</li>
+                <li data-filter="Soul">Souls</li>
+                <li data-filter="Pill">Pills</li>
+            </ul>
+        </li>
+        <li><button data-target="heroes">Heroes Info</button></li>
+        <li><button data-target="gods">!God!</button></li>
+    </ul>
+</nav>
+
+<header>
+    <button class="burger-btn" id="burgerBtn">☰</button>
+    <div class="brand">ISAAC <span>TRACKER</span></div>
+</header>
+
+<main>
+    <!-- ЭКРАН 1: МЕТКИ -->
+    <section id="marks" class="page active">
+        <div class="hero">
+            <h1>Completion Marks</h1>
+            <p>Выбери версию, персонажа и отметь сложность победы над боссом.</p>
+        </div>
+        <div class="version-panel">
+            <div class="section-label">Версия</div>
+            <div class="mode-select">
+                <button class="modebtn active" data-mode="normal">Обычный</button>
+                <button class="modebtn" data-mode="tainted">Порченый</button>
+            </div>
+        </div>
+        <button class="character-picker" id="characterPicker">
+            <span class="section-label">Персонаж</span>
+            <img src="icons/characters/isaac.png" id="characterAvatar" class="character-avatar" alt="Avatar" onerror="this.src='icons/characters/isaac.png'">
+            <strong id="selectedCharacterLabel">Isaac</strong>
+            <span class="picker-arrow">⌄</span>
+        </button>
+        <div class="boss-panel">
+            <div class="section-label">Боссы</div>
+            <div class="boss-grid" id="bossGrid"></div>
+        </div>
+        <div class="legend">
+            <span><b style="color:#91c5ee">■</b> Normal</span>
+            <span><b style="color:#e5bc70">■</b> Hard</span>
+            <span><b style="color:#ff858d">■</b> Hard + Delirium</span>
+        </div>
+        <!-- ШКАЛА ПРОГРЕССИИ -->
+        <div class="progress-widget" id="progressWidget" title="Нажми, чтобы открыть страницу !God!">
+            <div class="prog-top">
+                <div class="prog-bar-track">
+                    <div class="prog-bar-fill" id="progBarFill" style="width: 0%;"></div>
+                </div>
+                <span class="prog-percent" id="progPercentText">0%</span>
+            </div>
+            <div class="prog-bottom">
+                <div class="prog-info">
+                    <div class="prog-rank" id="progRankTitle">Цель: Golden God!</div>
+                    <div class="prog-counts" id="progMarksText">0 / 442 отметок</div>
+                </div>
+                <div class="prog-god-box" id="progGodSlot">
+                    <span class="god-placeholder">?</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ЭКРАН 2: АНЛОКИ -->
+    <section id="unlocks" class="page">
+        <div class="hero">
+            <h1>Unlocks</h1>
+            <p>Предметы и награды, которые открываются за прохождение.</p>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Поиск по названию...">
+            <div class="type-filters">
+                <button class="typebtn active" data-type="all">Все</button>
+                <button class="typebtn" data-type="Item">Collectibles</button>
+                <button class="typebtn" data-type="Trinket">Trinkets</button>
+                <button class="typebtn" data-type="Card">Cards</button>
+                <button class="typebtn" data-type="Rune">Runes</button>
+                <button class="typebtn" data-type="Soul">Souls</button>
+                <button class="typebtn" data-type="Pill">Pills</button>
+                <button class="typebtn picked-only" id="pickedOnlyBtn">⭐ Только найденные</button>
+            </div>
+        </div>
+
+        <div class="unlockgrid cols-3" id="unlockGrid"></div>
+
+
+
+    </section>
+
+    <!-- ЭКРАН 3: ПЕРСОНАЖИ -->
+    <section id="heroes" class="page">
+        <div class="hero">
+            <h1>Heroes Info</h1>
+            <p>Характеристики, стартовые предметы и особенности персонажей.</p>
+        </div>
+        <div class="version-panel">
+            <div class="section-label">Версия</div>
+            <div class="mode-select">
+                <button class="h-modebtn active" data-mode="normal">Обычный</button>
+                <button class="h-modebtn" data-mode="tainted">Порченый</button>
+            </div>
+        </div>
+        <button class="character-picker" id="heroPicker">
+            <span class="section-label">Персонаж</span>
+            <img src="icons/characters/isaac.png" id="heroAvatar" class="character-avatar" alt="Avatar">
+            <strong id="heroLabel">Isaac</strong>
+            <span class="picker-arrow">⌄</span>
+        </button>
+        <div id="heroInfoCard"></div>
+    </section>
+    <!-- ЭКРАН 4: !GOD! -->
+    <section id="gods" class="page">
+        <div class="hero">
+            <h1>!God! — Этапы прогрессии</h1>
+            <p>Отслеживание главных достижений от Rebirth до полного закрытия Repentance.</p>
+        </div>
+        <div class="gods-list" id="godsList"></div>
+    </section>
+
+    <!-- ЭКСПОРТ/ИМПОРТ -->
+    <div class="save-panel">
+        <button id="exportBtn">💾 Экспорт</button>
+        <button id="importBtn">📂 Импорт</button>
+        <input type="file" id="fileInput" accept=".json" style="display: none;">
+    </div>
+</main>
+
+<!-- МОДАЛКИ -->
+<div class="modalback" id="markModal">
+    <div class="modal">
+        <h3 id="modalTitle">Цель</h3>
+        <p>Выбери сложность победы:</p>
+        <div class="choices">
+            <button class="normal" id="chooseNormal">Normal</button>
+            <button class="hard" id="chooseHard">Hard</button>
+        </div>
+        <button class="clear" id="clearMark">Снять отметку</button>
+        <button class="close" id="closeModal">Отмена</button>
+    </div>
+</div>
+<div class="modalback" id="characterModal">
+    <div class="modal" style="max-height: 85vh; overflow: auto;">
+        <h3>Выбор персонажа</h3>
+        <div id="characterChoices" class="character-choices"></div>
+        <button class="close" id="closeCharacterModal">Закрыть</button>
+    </div>
+</div>
+<div class="modalback" id="greedModal">
+    <div class="modal">
+        <h3>Greed</h3>
+        <p>Выбери конечную сложность:</p>
+        <div class="choices">
+            <button id="chooseGreed">Greed</button>
+            <button id="chooseGreedier">Greedier</button>
+        </div>
+        <button class="clear" id="clearGreedMark">Снять обе отметки</button>
+        <button class="close" id="closeGreedModal">Отмена</button>
+    </div>
+</div>
+
+<div class="modalback" id="itemModal">
+    <div class="modal item-detail-modal">
+        <div class="item-modal-head">
+            <img id="imIcon" src="" alt="" class="im-icon">
+            <div class="im-titles">
+                <div class="im-badges">
+                    <span id="imId" class="im-badge">ID 1</span>
+                    <span id="imDlc" class="im-badge dlc">Rebirth</span>
+                    <span id="imQuality" class="im-badge quality">★ 3</span>
+                    <span id="imType" class="im-badge">Пассивный</span>
+                </div>
+                <h3 id="imName">Название</h3>
+                <div id="imRuName" class="im-runame"></div>
+                <div id="imQuote" class="im-quote"></div>
+            </div>
+        </div>
+        <div class="im-section">
+            <span class="im-label">Пулы комнат</span>
+            <div id="imPools" class="im-pools"></div>
+        </div>
+        <div class="im-section">
+            <span class="im-label">Эффект</span>
+            <ul id="imDesc" class="im-desc"></ul>
+        </div>
+        <div class="im-section" id="imMoreWrap" style="display:none;">
+            <span class="im-label">Особенности и синергии</span>
+            <p id="imMore" class="im-more"></p>
+        </div>
+        <div class="im-section">
+            <span class="im-label">Условие разблокировки</span>
+            <div id="imCond" class="im-cond"></div>
+        </div>
+        <div class="choices" style="margin-top: 14px;">
+            <button id="imToggleUnlock" class="normal" style="display:none;">Разблокировать</button>
+            <button id="imTogglePick" class="hard">Отметить как поднятый</button>
+            <button id="imClose" class="close" style="margin-top:0;">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<div class="modalback" id="heroSelectModal">
+    <div class="modal" style="max-height: 85vh; overflow: auto;">
+        <h3>Выбор персонажа</h3>
+        <div id="heroChoices" class="character-choices"></div>
+        <button class="close" id="closeHeroSelectModal">Закрыть</button>
+    </div>
+</div>
+<button id="scrollTopBtn" class="scroll-top-btn" title="Наверх">↑</button>
+
+<script src="items.js"></script>
+<script src="souls.js"></script>
+<script src="unlocks.js"></script>
+<script src="heroes.js"></script>
+<script src="heroes_ui.js"></script>
+<script src="cards.js"></script>
+<script src="gods.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
