@@ -1,6 +1,10 @@
 let heroMode = 'normal';
 let selectedHero = { normal: 'Isaac', tainted: 'Tainted Isaac' };
 let heroAnimTimer = null;
+const characterRoster = {
+    normal: Object.keys(heroesData).filter(name => !name.startsWith('Tainted ')),
+    tainted: Object.keys(heroesData).filter(name => name.startsWith('Tainted '))
+};
 
 function getHeroAvatarSrc(charName) {
     const exceptions = { 'bluebaby': 'bluebaby', 'Tainted bluebaby': 'taintedbluebaby', 'Jacob & Esau': 'jacobandesau', 'Tainted Jacob': 'taintedjacob', 'Tainted Lazarus': 'taintedlazarus1' };
@@ -10,6 +14,7 @@ function getHeroAvatarSrc(charName) {
 }
 
 function getHeroFullSpriteSrc(charName) {
+    if (charName === 'Tainted Lost') return 'icons/heros/tthelost.png';
     const isTainted = charName.startsWith('Tainted ');
     let clean = isTainted ? charName.slice(8) : charName;
     const map = { 'bluebaby': 'bluebaby', 'Jacob & Esau': 'jacob', 'The Lost': 'thelost', 'Lazarus': 'lazarus1', 'The Forgotten': 'forgotten' };
@@ -111,7 +116,7 @@ function renderHeroInfo() {
     let itemsHTML = '';
     if (data.items && data.items.length) {
         itemsHTML += data.items.map(it =>
-            '<div class="h-item-row">' +
+            '<div class="h-item-row' + (it.id ? ' clickable' : '') + '"' + (it.id ? ' data-item-id="' + it.id + '"' : '') + '>' +
                 '<img class="h-item-icon" src="' + it.icon + '" alt="" onerror="this.style.display=\'none\'">' +
                 '<span><b>' + it.name + '</b></span>' +
                 (it.note ? '<span class="h-item-note">' + it.note + '</span>' : '') +
@@ -121,6 +126,9 @@ function renderHeroInfo() {
     itemsHTML += '<div class="h-item-row"><span class="h-stat-label">Подбираемое:</span><span class="h-stat-value">' + formatPickups(data.pickups) + '</span></div>';
 
     const notesHTML = data.notes.map(n => '<li>' + n + '</li>').join('');
+    const formattedUnlock = data.unlock
+        .replace(/\[\[img:([^|\]]+)\|([^\]]+)\]\]/g, '<span class="inline-img-link" data-img-src="$1">$2 🖼</span>')
+        .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '<span class="inline-item-link" data-item-id="$1">$2</span>');
 
     container.innerHTML =
         '<div class="hero-card">' +
@@ -137,8 +145,27 @@ function renderHeroInfo() {
             '<div class="hero-birthright">' + data.birthright + '</div>' +
             '<div class="h-sec-header">Особенности и механика</div>' +
             '<ul class="hero-notes">' + notesHTML + '</ul>' +
-            '<div class="hero-unlock">🔓 ' + data.unlock + '</div>' +
+            '<div class="hero-unlock">🔓 ' + formattedUnlock + '</div>' +
         '</div>';
+
+    container.querySelectorAll('.h-item-row[data-item-id], .inline-item-link[data-item-id]').forEach(el => {
+        el.onclick = () => {
+            const itemObj = typeof demoItems !== 'undefined' && demoItems.find(x => x.id === el.dataset.itemId);
+            if (itemObj && typeof openItemModal === 'function') {
+                openItemModal(itemObj);
+            }
+        };
+    });
+
+    container.querySelectorAll('.inline-img-link[data-img-src]').forEach(el => {
+        el.onclick = () => {
+            const modal = document.getElementById('imagePreviewModal');
+            if (!modal) return;
+            document.getElementById('ipTitle').textContent = el.textContent.replace('🖼', '').trim();
+            document.getElementById('ipImg').src = el.dataset.imgSrc;
+            modal.classList.add('open');
+        };
+    });
 
     startHeroPageAnim(charName);
     const firstRow = container.querySelector('.h-stat-row');
@@ -146,10 +173,20 @@ function renderHeroInfo() {
         firstRow.style.cursor = 'pointer';
         firstRow.onclick = () => renderHeroInfo();
     }
-
 }
 
-document.querySelectorAll('.h-modebtn').forEach(b => b.onclick = () => { heroMode = b.dataset.mode; renderHeroInfo(); });
+document.querySelectorAll('.h-modebtn').forEach(b => b.onclick = () => {
+    const newMode = b.dataset.mode;
+    if (newMode === heroMode) return;
+
+    const currentIndex = characterRoster[heroMode].indexOf(selectedHero[heroMode]);
+    if (currentIndex !== -1 && characterRoster[newMode][currentIndex]) {
+        selectedHero[newMode] = characterRoster[newMode][currentIndex];
+    }
+
+    heroMode = newMode;
+    renderHeroInfo();
+});
 
 document.getElementById('heroPicker').onclick = () => {
     const choices = document.getElementById('heroChoices');
@@ -167,6 +204,9 @@ document.getElementById('heroPicker').onclick = () => {
 
 document.getElementById('closeHeroSelectModal').onclick = () => document.getElementById('heroSelectModal').classList.remove('open');
 document.getElementById('heroSelectModal').onclick = e => { if (e.target.id === 'heroSelectModal') e.currentTarget.classList.remove('open'); };
+
+document.getElementById('ipClose').onclick = () => document.getElementById('imagePreviewModal').classList.remove('open');
+document.getElementById('imagePreviewModal').onclick = e => { if (e.target.id === 'imagePreviewModal') e.currentTarget.classList.remove('open'); };
 
 const scrollTopBtn = document.getElementById('scrollTopBtn');
 window.addEventListener('scroll', () => { scrollTopBtn.classList.toggle('show', window.scrollY > 280); });

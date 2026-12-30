@@ -3,92 +3,123 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Isaac Completion Tracker</title>
+    <title>Isaac Encyclopedia</title>
 
     <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
 
-<!-- БОКОВОЕ МЕНЮ -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<nav class="sidebar" id="sidebar">
-    <div style="padding: 0 20px 15px; font-weight: 900; font-size: 20px;">МЕНЮ</div>
-    <ul class="side-nav">
-        <li><button data-target="marks" class="active">Completion Marks</button></li>
-        <li>
-            <button data-target="unlocks">Items & Consumables</button>
-            <ul class="sub-menu">
-                <li data-filter="all">Все</li>
-                <li data-filter="Item">Collectibles</li>
-                <li data-filter="Trinket">Trinkets</li>
-                <li data-filter="Card">Cards</li>
-                <li data-filter="Rune">Runes</li>
-                <li data-filter="Soul">Souls</li>
-                <li data-filter="Pill">Pills</li>
-            </ul>
-        </li>
-        <li><button data-target="heroes">Heroes Info</button></li>
-        <li><button data-target="gods">!God!</button></li>
-    </ul>
-</nav>
-
 <header>
-    <button class="burger-btn" id="burgerBtn">☰</button>
-    <div class="brand">ISAAC <span>TRACKER</span></div>
+    <button class="burger-btn" id="homeBtn" title="В главное меню" style="display:none;">🏠</button>
+    <div class="brand">ISAAC <span>ENCYCLOPEDIA</span></div>
 </header>
 
-<main>
-    <!-- ЭКРАН 1: МЕТКИ -->
-    <section id="marks" class="page active">
-        <div class="hero">
-            <h1>Completion Marks</h1>
-            <p>Выбери версию, персонажа и отметь сложность победы над боссом.</p>
-        </div>
-        <div class="version-panel">
-            <div class="section-label">Версия</div>
-            <div class="mode-select">
-                <button class="modebtn active" data-mode="normal">Обычный</button>
-                <button class="modebtn" data-mode="tainted">Порченый</button>
-            </div>
-        </div>
-        <button class="character-picker" id="characterPicker">
-            <span class="section-label">Персонаж</span>
-            <img src="icons/characters/isaac.png" id="characterAvatar" class="character-avatar" alt="Avatar" onerror="this.src='icons/characters/isaac.png'">
-            <strong id="selectedCharacterLabel">Isaac</strong>
-            <span class="picker-arrow">⌄</span>
-        </button>
-        <div class="boss-panel">
-            <div class="section-label">Боссы</div>
-            <div class="boss-grid" id="bossGrid"></div>
-        </div>
-        <div class="legend">
-            <span><b style="color:#91c5ee">■</b> Normal</span>
-            <span><b style="color:#e5bc70">■</b> Hard</span>
-            <span><b style="color:#ff858d">■</b> Hard + Delirium</span>
-        </div>
-        <!-- ШКАЛА ПРОГРЕССИИ -->
-        <div class="progress-widget" id="progressWidget" title="Нажми, чтобы открыть страницу !God!">
-            <div class="prog-top">
-                <div class="prog-bar-track">
-                    <div class="prog-bar-fill" id="progBarFill" style="width: 0%;"></div>
-                </div>
-                <span class="prog-percent" id="progPercentText">0%</span>
-            </div>
-            <div class="prog-bottom">
-                <div class="prog-info">
-                    <div class="prog-rank" id="progRankTitle">Цель: Golden God!</div>
-                    <div class="prog-counts" id="progMarksText">0 / 442 отметок</div>
-                </div>
-                <div class="prog-god-box" id="progGodSlot">
-                    <span class="god-placeholder">?</span>
-                </div>
-            </div>
-        </div>
 
+<main>
+    <!-- ГЛАВНОЕ МЕНЮ -->
+    <section id="home" class="page active">
+        <div class="home-grid">
+            <button type="button" class="home-tile" data-filter="Item">
+                <img src="icons/items/collectibles_105_dice.png" alt="">
+                <strong>Items</strong>
+                <span>Артефакты</span>
+            </button>
+            <button type="button" class="home-tile" data-filter="Trinket">
+                <img src="icons/trinkets/trinket_019_paperclip.png" alt="">
+                <strong>Trinkets</strong>
+                <span>Брелоки</span>
+            </button>
+            <button type="button" class="home-tile" data-filter="Card">
+                <img src="icons/cards/card_01_fool.png" alt="">
+                <strong>Cards</strong>
+                <span>Карты</span>
+            </button>
+            <button type="button" class="home-tile" data-filter="Rune">
+                <img src="icons/runes/RuneShard.png" alt="" onerror="this.style.display='none'">
+                <strong>Runes</strong>
+                <span>Руны</span>
+            </button>
+            <button type="button" class="home-tile" data-filter="Soul">
+                <img src="icons/souls/soul_isaac.png" alt="" onerror="this.style.display='none'">
+                <strong>Souls</strong>
+                <span>Камни душ</span>
+            </button>
+            <button type="button" class="home-tile" data-filter="Pill">
+                <img src="icons/pills/pill_01.png" alt="" onerror="this.style.display='none'">
+                <strong>Pills</strong>
+                <span>Пилюли</span>
+            </button>
+            <button type="button" class="home-tile" data-target="heroes">
+                <img src="icons/heros/isaac.png" alt="">
+                <strong>Heroes</strong>
+                <span>Персонажи</span>
+            </button>
+            <button type="button" class="home-tile" data-target="spindown">
+                <img src="icons/items/collectibles_723_spindowndice.png" alt="">
+                <strong>Spindown</strong>
+                <span>Калькулятор Spindown Dice</span>
+            </button>
+        </div>
     </section>
 
-    <!-- ЭКРАН 2: АНЛОКИ -->
+    <!-- Модальное окно гибридного выбора (поиск + сетка) -->
+    <div class="modalback" id="sdPickerModal">
+        <div class="modal sd-picker-modal">
+            <h3 id="sdPickerTitle">Выбор предмета</h3>
+            <input type="text" id="sdPickerSearch" class="search-box" placeholder="Название, перевод или ID...">
+            <div id="sdPickerGrid" class="sd-picker-grid"></div>
+            <button class="close" id="sdPickerClose" type="button">Закрыть</button>
+        </div>
+    </div>
+    <!-- ЭКРАН SPINDOWN DICE -->
+    <section id="spindown" class="page">
+        <div class="hero">
+            <h1>Spindown Dice</h1>
+            <p>Расчёт количества зарядов и цепочки превращений предметов</p>
+        </div>
+
+        <div class="spindown-controls">
+            <div class="sd-slots">
+                <div class="sd-slot-wrap">
+                    <button class="sd-slot" id="sdStartSlot" type="button">
+                        <span class="sd-slot-label">Текущий предмет</span>
+                        <img id="sdStartImg" src="" alt="" style="display:none;">
+                        <strong id="sdStartName">Выбрать...</strong>
+                        <span class="sd-slot-id" id="sdStartId"></span>
+                    </button>
+                    <button class="sd-clear-btn" id="sdClearStart" type="button" title="Очистить">×</button>
+                </div>
+
+                <div class="sd-arrow-sep">➔</div>
+
+                <div class="sd-slot-wrap">
+                    <button class="sd-slot" id="sdTargetSlot" type="button">
+                        <span class="sd-slot-label">Желаемый предмет</span>
+                        <img id="sdTargetImg" src="" alt="" style="display:none;">
+                        <strong id="sdTargetName">Выбрать...</strong>
+                        <span class="sd-slot-id" id="sdTargetId"></span>
+                    </button>
+                    <button class="sd-clear-btn" id="sdClearTarget" type="button" title="Очистить">×</button>
+                </div>
+            </div>
+
+            <div class="sd-options">
+                <label class="sd-toggle">
+                    <input type="checkbox" id="sdCarBattery">
+                    <span>Car Battery (шаг −2)</span>
+                </label>
+                <label class="sd-toggle">
+                    <input type="checkbox" id="sdTmTrainer">
+                    <span>Есть TMTRAINER в забеге</span>
+                </label>
+            </div>
+        </div>
+
+        <div id="sdResult" class="sd-result"></div>
+    </section>
+
+
     <section id="unlocks" class="page">
         <div class="hero">
             <h1>Unlocks</h1>
@@ -96,23 +127,16 @@
         </div>
 
         <div class="toolbar">
-            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Поиск по названию...">
-            <div class="type-filters">
-                <button class="typebtn active" data-type="all">Все</button>
-                <button class="typebtn" data-type="Item">Collectibles</button>
-                <button class="typebtn" data-type="Trinket">Trinkets</button>
-                <button class="typebtn" data-type="Card">Cards</button>
-                <button class="typebtn" data-type="Rune">Runes</button>
-                <button class="typebtn" data-type="Soul">Souls</button>
-                <button class="typebtn" data-type="Pill">Pills</button>
-                <button class="typebtn picked-only" id="pickedOnlyBtn">⭐ Только найденные</button>
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Поиск по названию, тегу или ID...">
+            <div class="filter-bar">
+                <button type="button" class="filter-open-btn" id="openFilterModalBtn">
+                    <span>⚙️ Фильтр</span>
+                    <span class="filter-badge" id="activeFilterCount" style="display:none;">0</span>
+                </button>
+                <div class="filter-summary" id="filterSummaryText">Показаны все</div>
             </div>
         </div>
-
         <div class="unlockgrid cols-3" id="unlockGrid"></div>
-
-
-
     </section>
 
     <!-- ЭКРАН 3: ПЕРСОНАЖИ -->
@@ -136,59 +160,67 @@
         </button>
         <div id="heroInfoCard"></div>
     </section>
-    <!-- ЭКРАН 4: !GOD! -->
-    <section id="gods" class="page">
-        <div class="hero">
-            <h1>!God! — Этапы прогрессии</h1>
-            <p>Отслеживание главных достижений от Rebirth до полного закрытия Repentance.</p>
-        </div>
-        <div class="gods-list" id="godsList"></div>
-    </section>
-
-    <!-- ЭКСПОРТ/ИМПОРТ -->
-    <div class="save-panel">
-        <button id="exportBtn">💾 Экспорт</button>
-        <button id="importBtn">📂 Импорт</button>
-        <input type="file" id="fileInput" accept=".json" style="display: none;">
-    </div>
 </main>
 
 <!-- МОДАЛКИ -->
-<div class="modalback" id="markModal">
-    <div class="modal">
-        <h3 id="modalTitle">Цель</h3>
-        <p>Выбери сложность победы:</p>
-        <div class="choices">
-            <button class="normal" id="chooseNormal">Normal</button>
-            <button class="hard" id="chooseHard">Hard</button>
+<div class="modalback" id="filterModal">
+    <div class="modal filter-modal">
+        <h3>Фильтрация</h3>
+                <div class="fm-group" id="fmDlcGroupWrap">
+            <span class="im-label">Версия (DLC)</span>
+            <div class="fm-pills" id="fmDlcGroup">
+                <button type="button" class="fm-btn active" data-dlc="all">Все</button>
+                <button type="button" class="fm-btn" data-dlc="Rebirth">Rebirth</button>
+                <button type="button" class="fm-btn" data-dlc="Afterbirth">Afterbirth</button>
+                <button type="button" class="fm-btn" data-dlc="Afterbirth+">Afterbirth+</button>
+                <button type="button" class="fm-btn" data-dlc="Repentance">Repentance</button>
+            </div>
         </div>
-        <button class="clear" id="clearMark">Снять отметку</button>
-        <button class="close" id="closeModal">Отмена</button>
-    </div>
-</div>
-<div class="modalback" id="characterModal">
-    <div class="modal" style="max-height: 85vh; overflow: auto;">
-        <h3>Выбор персонажа</h3>
-        <div id="characterChoices" class="character-choices"></div>
-        <button class="close" id="closeCharacterModal">Закрыть</button>
-    </div>
-</div>
-<div class="modalback" id="greedModal">
-    <div class="modal">
-        <h3>Greed</h3>
-        <p>Выбери конечную сложность:</p>
-        <div class="choices">
-            <button id="chooseGreed">Greed</button>
-            <button id="chooseGreedier">Greedier</button>
+
+        <div class="fm-group" id="fmQualityGroupWrap">
+            <span class="im-label">Качество</span>
+            <div class="fm-pills" id="fmQualityGroup">
+                <button type="button" class="fm-btn active" data-quality="all">Все</button>
+                <button type="button" class="fm-btn" data-quality="0">★ 0</button>
+                <button type="button" class="fm-btn" data-quality="1">★ 1</button>
+                <button type="button" class="fm-btn" data-quality="2">★ 2</button>
+                <button type="button" class="fm-btn" data-quality="3">★ 3</button>
+                <button type="button" class="fm-btn" data-quality="4">★ 4</button>
+            </div>
         </div>
-        <button class="clear" id="clearGreedMark">Снять обе отметки</button>
-        <button class="close" id="closeGreedModal">Отмена</button>
+
+        <div class="fm-group" id="fmPoolGroupWrap">
+            <span class="im-label">Пул комнат</span>
+            <div class="fm-pills fm-pools-scroll" id="fmPoolGroup">
+                <button type="button" class="fm-btn active" data-pool="all">Все</button>
+                <button type="button" class="fm-btn" data-pool="Treasure Room">Treasure Room</button>
+                <button type="button" class="fm-btn" data-pool="Shop">Shop</button>
+                <button type="button" class="fm-btn" data-pool="Boss Room">Boss Room</button>
+                <button type="button" class="fm-btn" data-pool="Devil Room">Devil Room</button>
+                <button type="button" class="fm-btn" data-pool="Angel Room">Angel Room</button>
+                <button type="button" class="fm-btn" data-pool="Secret Room">Secret Room</button>
+                <button type="button" class="fm-btn" data-pool="Planetarium">Planetarium</button>
+                <button type="button" class="fm-btn" data-pool="Library">Library</button>
+                <button type="button" class="fm-btn" data-pool="Curse Room">Curse Room</button>
+                <button type="button" class="fm-btn" data-pool="Golden Chest">Golden Chest</button>
+                <button type="button" class="fm-btn" data-pool="Red Chest">Red Chest</button>
+                <button type="button" class="fm-btn" data-pool="Crane Game">Crane Game</button>
+                <button type="button" class="fm-btn" data-pool="Baby Shop">Baby Shop</button>
+                <button type="button" class="fm-btn" data-pool="Greed">Режим Greed</button>
+            </div>
+        </div>
+
+        <div class="choices" style="margin-top: 16px;">
+            <button type="button" class="clear" id="fmResetBtn" style="margin-top:0;">Сбросить</button>
+            <button type="button" class="hard" id="fmCloseBtn">Готово</button>
+        </div>
     </div>
 </div>
 
 <div class="modalback" id="itemModal">
     <div class="modal item-detail-modal">
         <div class="item-modal-head">
+            <button type="button" id="imPrevBtn" class="im-nav-btn" title="Предыдущий">‹</button>
             <img id="imIcon" src="" alt="" class="im-icon">
             <div class="im-titles">
                 <div class="im-badges">
@@ -201,6 +233,7 @@
                 <div id="imRuName" class="im-runame"></div>
                 <div id="imQuote" class="im-quote"></div>
             </div>
+            <button type="button" id="imNextBtn" class="im-nav-btn" title="Следующий">›</button>
         </div>
         <div class="im-section">
             <span class="im-label">Пулы комнат</span>
@@ -219,8 +252,6 @@
             <div id="imCond" class="im-cond"></div>
         </div>
         <div class="choices" style="margin-top: 14px;">
-            <button id="imToggleUnlock" class="normal" style="display:none;">Разблокировать</button>
-            <button id="imTogglePick" class="hard">Отметить как поднятый</button>
             <button id="imClose" class="close" style="margin-top:0;">Закрыть</button>
         </div>
     </div>
@@ -233,15 +264,24 @@
         <button class="close" id="closeHeroSelectModal">Закрыть</button>
     </div>
 </div>
+<div class="modalback" id="imagePreviewModal">
+    <div class="modal img-preview-modal">
+        <h3 id="ipTitle">Скриншот</h3>
+        <img id="ipImg" src="" alt="" class="ip-img">
+        <button class="close" id="ipClose" type="button">Закрыть</button>
+    </div>
+</div>
 <button id="scrollTopBtn" class="scroll-top-btn" title="Наверх">↑</button>
 
 <script src="items.js"></script>
+<script src="trinkets.js"></script>
 <script src="souls.js"></script>
 <script src="unlocks.js"></script>
+<script src="spindown.js"></script>
 <script src="heroes.js"></script>
 <script src="heroes_ui.js"></script>
 <script src="cards.js"></script>
-<script src="gods.js"></script>
+<script src="runes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

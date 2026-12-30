@@ -1,10 +1,10 @@
 const heroesData = {
     'Isaac': {
-        ruName: 'Исаак',
+ruName: 'Исаак',
         hp: { red: 3 },
         stats: { speed: '1.00', tears: '2.73', damage: '3.50 (×1.00)', range: '6.50', shotSpeed: '1.00', luck: '0' },
         items: [
-            { name: 'The D6', icon: 'icons/items/collectibles_105_dice.png', note: 'после анлока' }
+            { id: 'the-d6', name: 'The D6', icon: 'icons/items/collectibles_105_dice.png', note: 'после анлока' }
         ],
         pickups: [{ icon: 'bomb.png', text: 'Бомба × 1' }],
         birthright: 'Выбор из двух: на пьедесталах появляется второй предмет на выбор (можно забрать только один).',
@@ -33,7 +33,7 @@ const heroesData = {
         hp: { red: 4 },
         stats: { speed: '0.85', tears: '2.73', damage: '3.50 (×1.00)', range: '6.50', shotSpeed: '1.00', luck: '0' },
         items: [
-            { name: 'Yum Heart', icon: 'icons/items/collectibles_045_yumheart.png' }
+            { id: 'yum-heart', name: 'Yum Heart', icon: 'icons/items/collectibles_045_yumheart.png' }
         ],
         pickups: ['Пилюля Full Health (после анлока)'],
         birthright: 'Увеличивает максимальный лимит контейнеров красных сердец с 12 до 18 и даёт +1 контейнер здоровья.',
@@ -47,7 +47,7 @@ const heroesData = {
         hp: { red: 2, text: '+ 2 временных' },
         stats: { speed: '0.85', tears: '2.73', damage: '3.50 (×0.75)', range: '6.50', shotSpeed: '1.00', luck: '0' },
         items: [
-            { name: 'Yum Heart', icon: 'icons/items/collectibles_045_yumheart.png', note: 'в слоте расходника' }
+            { id: 'yum-heart', name: 'Yum Heart', icon: 'icons/items/collectibles_045_yumheart.png', note: 'в слоте расходника' }
         ],
         pickups: ['Нет'],
         birthright: 'Увеличивает количество постоянных контейнеров красных сердец с 2 до 3 (они перестают истощаться).',
@@ -80,7 +80,7 @@ const heroesData = {
                   hp: { red: 2 },
                   stats: { speed: '1.30', tears: '2.73', damage: '3.50 (×1.20)', range: '4.50', shotSpeed: '1.00', luck: '0' },
                   items: [
-                      { name: 'Bag of Crafting', icon: 'icons/items/collectibles_710_bagofcrafting.png', note: 'в слоте расходника' }
+                      { id: 'bag-of-crafting', name: 'Bag of Crafting', icon: 'icons/items/collectibles_710_bagofcrafting.png', note: 'в слоте расходника' }
                   ],
                   pickups: [{ icon: 'key.png', text: 'Ключ × 1' }],
                   birthright: 'Удваивает количество подбираемых предметов, выпадающих при разрушении артефактов на пьедесталах.',
@@ -473,7 +473,7 @@ const heroesData = {
             'Переключение между формами происходит по нажатию кнопки смены карты/пилюли (Ctrl / R2); если у одной формы закончится здоровье, погибнет весь персонаж.',
             'Защитные свойства скелета: стоя на месте без движения, скелет блокирует вражеские снаряды спереди.'
         ],
-        unlock: 'что-то другое придумать'
+        unlock: 'Победить босса 1-го этажа быстрее 1 минуты, взорвать центр стартовой комнаты и забрать [[broken-shovel|Broken Shovel]] (рукоять), пройти с ней Boss Rush ради [[broken-shovel-2|второй части]] для сборки [[moms-shovel|Mom\'s Shovel]] и выкопать душу [[img:icons/forgotten_unlock_room.jpg|в пустой комнате с насыпью в Dark Room]] (требуется хотя бы 1 победа над Агнцем).'
     },
     'Tainted Forgotten': {
         ruName: 'Порченый Забытый',
